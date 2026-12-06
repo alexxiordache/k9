@@ -20,6 +20,16 @@ async fn ping(ctx: Context<'_>) -> Result<(), Error> {
 
 /// Sends a random Doctor Who quote.
 #[poise::command(slash_command)]
+async fn doctor(ctx: Context<'_>, #[description = "Doctor number (1-15)"] number: u32) -> Result<(), Error> {
+    if !(1..=15).contains(&number) { ctx.say("Invalid Doctor number.").await?; return Ok(()); }
+    let path = format!("data/doctors/{}.jpg", number);
+    let attachment = serenity::CreateAttachment::path(&path).await?;
+    ctx.send(poise::CreateReply::default().attachment(attachment)).await?;
+    Ok(())
+}
+
+/// Sends a random quote.
+#[poise::command(slash_command)]
 async fn quote(ctx: Context<'_>) -> Result<(), Error> {
     match ctx.data().quotes.choose(&mut rand::rng()) {
         Some(q) => { ctx.say(q.as_str()).await?; }
@@ -34,12 +44,12 @@ async fn main() {
     let intents = serenity::GatewayIntents::GUILDS;
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
-            commands: vec![ping(), quote()],
+            commands: vec![ping(), quote(), doctor()],
             ..Default::default()
         })
         .setup(|ctx, ready, _framework| {
             Box::pin(async move {
-                poise::builtins::register_globally(ctx, &[ping(), quote()]).await?;
+                poise::builtins::register_globally(ctx, &[ping(), quote(), doctor()]).await?;
                 println!("Logged in as {}", ready.user.name);
                 Ok(Data { quotes: load_quotes()? })
             })
