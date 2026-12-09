@@ -1,0 +1,22 @@
+[
+    {
+        "text": "What planet is the Doctor originally from?",
+        "answers": ["Gallifrey"]
+    },
+    {
+        "text": "What is the name of the Doctor's time machine?",
+        "answers": ["TARDIS", "The TARDIS"]
+    },
+    {
+        "text": "Who played the Tenth Doctor?",
+        "answers": ["David Tennant", "Tennant"]
+    },
+    {
+        "text": "What species is the Doctor?",
+        "answers": ["Time Lord", "Timelord"]
+    },
+    {
+        "text": "What is the Doctor's robotic dog called?",
+        "answers": ["K9", "K-9"]
+    }
+]
