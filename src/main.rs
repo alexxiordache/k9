@@ -115,13 +115,6 @@ fn save_points(points: &HashMap<u64, u32>) -> Result<(), Error> {
     Ok(())
 }
 
-/// Checks whether the bot is responding.
-#[poise::command(slash_command)]
-async fn ping(ctx: Context<'_>) -> Result<(), Error> {
-    ctx.say("Pong!").await?;
-    Ok(())
-}
-
 /// Sends a random Doctor Who quote.
 #[poise::command(slash_command)]
 async fn quote(ctx: Context<'_>) -> Result<(), Error> {
@@ -287,7 +280,7 @@ async fn main() {
 
     let framework = poise::Framework::builder()
         .options(poise::FrameworkOptions {
-            commands: vec![ping(), quote(), doctor(), episode(), points()],
+            commands: vec![quote(), doctor(), episode(), points()],
             event_handler: |framework, event| Box::pin(event_handler(framework, event)),
             ..Default::default()
         })
